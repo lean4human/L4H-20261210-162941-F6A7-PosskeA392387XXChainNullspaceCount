@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The closed interval includes the first and last indices. The powerset includes the empty subset, whose finite sum is zero.",
+      "clause": "zero-cosine-subset-count",
+      "conclusion": "The finite sum applies real cosine to each selected index at the stated angle and tests equality to real zero before taking the cardinality.",
+      "definitions": "The inclusive finite interval supplies the indices, its powerset enumerates every subset, and the filtered cardinality counts all and only the subsets passing the equality test.",
+      "dependencies": "Mathlib supplies the closed natural interval, powerset, finite sum, real cosine, filtering, and cardinality in the definition.",
+      "hypotheses": "The source starts at length two. The formula uses the count at twice an odd prime, so each length used by the target lies in the source domain.",
+      "nonvacuity": "The interval and its powerset are defined at length six, and the empty subset passes the test at every permitted length.",
+      "quantifiers": "The source defines the count for every integer length greater than one. Lean defines the function on natural lengths and the target applies it at twice every odd prime.",
+      "scope_and_credit": "The subset definition appears in the COMMENTS section of the OEIS entry credited to Thore Posske. The physical interpretation accompanies that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset has size zero and gives shift one. Its sum has zero summands and thus equals zero.",
+      "clause": "cardinality-parity-and-empty-set",
+      "conclusion": "The shift is added to twice the selected index before scaling by pi over the length. The empty subset passes the zero sum test.",
+      "definitions": "Lean raises real minus one to the natural subset cardinality. Adding one and halving yields zero shift for odd size and unit shift for even size.",
+      "dependencies": "The finite set cardinality supplies the natural exponent of real minus one. The empty sum is zero by the definition of finite sum.",
+      "hypotheses": "Both parity classes occur in the powerset. The filter computes the shift from the selected subset itself.",
+      "nonvacuity": "Every eligible interval contains at least six indices. Its empty subset and its one element subsets realize both parity classes.",
+      "quantifiers": "The parity rule applies to each subset and uses that subset’s cardinality for every summand belonging to it.",
+      "scope_and_credit": "The parity rules and the subset formula appear together in the COMMENTS section of Thore Posske’s OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Oddness excludes the prime two. The first included prime is three, which gives length six and exponent one.",
+      "clause": "twice-odd-prime-formula",
+      "conclusion": "The target states the positive equality. It adds one to the stated power of six and multiplies that sum by two.",
+      "definitions": "The left side uses the preceding subset count at twice the prime. The exponent on the right is the quotient obtained by subtracting one from the prime and dividing by two.",
+      "dependencies": "Mathlib supplies natural primality and oddness. The prior definition supplies the count, and the cited fixed theorem proves this complete statement.",
+      "hypotheses": "Primality and oddness are separate Lean premises. They imply the prime is at least three, the length is in range, and the exponent division is exact.",
+      "nonvacuity": "Three satisfies both of the source hypotheses. The same finite subset count is defined at its doubled length.",
+      "quantifiers": "The conjecture ranges over every odd prime. Lean binds a natural number universally and requires both primality and oddness.",
+      "scope_and_credit": "Thore Posske posed the formula in OEIS A392387. The saved prior solution credits Trureturing for the proof of the same universal equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0a3c264b356be26a4385f15165784f89da8cc780b3729b7d305763d1a20cee73",
+  "repository": "lean4human/L4H-20261210-162941-F6A7-PosskeA392387XXChainNullspaceCount",
+  "reviewer_operation": "site-review-wcMwcYmtk1piR4cEieZogG4o4TCvmPSNqB36pEsz854",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS entry gives the offset, the subset count and its parity rule, and the conjecture for every odd prime. The three clauses anchor the subset count, the parity and empty subset conventions, and the exact equality in the frozen manuscript and Lean file. The original entry credits Thore Posske. The frozen management detail records the fixed Trureturing theorem as a prior solution of this equality.",
+  "source_digest": "de9af8eae80f55a77f83a608e884c89170c10bf2c2b78d07d32857be958fbb69",
+  "target_id": "proposition"
+}
