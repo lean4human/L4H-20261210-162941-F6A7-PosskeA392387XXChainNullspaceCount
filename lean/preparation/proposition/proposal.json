@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n>1$, let $a(n)$ be the number of subsets $K\\subseteq\\{1,\\ldots,n\\}$ satisfying\n\n$$\\sum_{j\\in K}\\cos\\!\\left(\\frac{\\pi}{n}\\left(2j+\\frac{1+(-1)^{|K|}}{2}\\right)\\right)=0.$$",
+      "id": "zero-cosine-subset-count",
+      "lean_fragment": "noncomputable def posskeA392387Count (n : ℕ) : ℕ :=\n  ((Finset.Icc 1 n).powerset.filter fun K : Finset ℕ =>\n    ∑ j ∈ K, Real.cos ((2 * (j : ℝ) + (1 + (-1 : ℝ) ^ K.card) / 2) * Real.pi / n) = 0).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $|K|$ is the cardinality of $K$. The empty set is included and its sum is zero. The shift added to $2j$ is $0$ for odd $|K|$ and $1$ for even $|K|$.",
+      "id": "cardinality-parity-and-empty-set",
+      "lean_fragment": "  ((Finset.Icc 1 n).powerset.filter fun K : Finset ℕ =>\n    ∑ j ∈ K, Real.cos ((2 * (j : ℝ) + (1 + (-1 : ℝ) ^ K.card) / 2) * Real.pi / n) = 0).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every odd prime $p$,\n\n$$a(2p)=2\\left(6^{(p-1)/2}+1\\right).$$",
+      "id": "twice-odd-prime-formula",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → Odd p → posskeA392387Count (2 * p) = 2 * (6 ^ ((p - 1) / 2) + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f9ae3114d41a98af25d7104aaaa9ab3d5c12b508",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement gives the conjectured number of subsets whose real cosine sum is zero for every length equal to twice an odd prime. Each angle uses the shift determined by the cardinality of its subset.",
+      "credit": "Thore Posske posed the conjecture in the formula section of OEIS A392387. Hu, Gerken, and Posske give the physical context. The cited Trureturing theorem proves the full finite subset count for all odd primes.",
+      "motivation": "In the Jordan–Wigner description of the periodic spin one-half XX chain, each subset is a choice of occupied momenta. When the chain length is twice an odd prime, that prime alone determines the zero-energy count through the conjectured formula.",
+      "statement": "For each integer $n>1$, let $a(n)$ be the number of subsets $K\\subseteq\\{1,\\ldots,n\\}$ satisfying\n\n$$\\sum_{j\\in K}\\cos\\!\\left(\\frac{\\pi}{n}\\left(2j+\\frac{1+(-1)^{|K|}}{2}\\right)\\right)=0.$$\n\nProve that for every odd prime $p$,\n\n$$a(2p)=2\\left(6^{(p-1)/2}+1\\right).$$",
+      "title": "Posske’s conjecture on the nullspace count of periodic XX chains of length twice an odd prime"
+    },
+    "zh": {
+      "contribution": "形式化命题给出链长为任一奇素数两倍时余弦和为零的子集个数。每个角度所用的偏移量由该子集基数的奇偶性决定。",
+      "credit": "Thore Posske 在整数数列在线百科全书 A392387 的公式栏提出该猜想。Hu、Gerken 和 Posske 提供周期 XX 链的物理背景。所引 Trureturing 定理证明了对所有奇素数的有限子集计数公式。",
+      "motivation": "在周期自旋二分之一 XX 链的 Jordan–Wigner 描述中，每个子集对应一种动量占据方式。格点数为奇素数的两倍时，猜想中的公式仅凭该奇素数即可给出零能态数目。",
+      "statement": "对每个整数 $n>1$，令 $a(n)$ 为满足下式的子集 $K\\subseteq\\{1,\\ldots,n\\}$ 的个数。\n\n$$\\sum_{j\\in K}\\cos\\!\\left(\\frac{\\pi}{n}\\left(2j+\\frac{1+(-1)^{|K|}}{2}\\right)\\right)=0.$$\n\n证明对每个奇素数 $p$ 都有\n\n$$a(2p)=2\\left(6^{(p-1)/2}+1\\right).$$",
+      "title": "Posske 关于格点数为奇素数两倍的周期 XX 链零能简并度的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-162941-F6A7-PosskeA392387XXChainNullspaceCount",
+  "review_scope": {
+    "boundary_cases": "Both interval endpoints are included. The empty subset has even size and zero sum. The first eligible prime is three, and subtracting one from any eligible prime gives an even natural number.",
+    "correspondence": {
+      "conclusion": "The count at twice the prime equals two times the sum of one and the power of six whose exponent is obtained by subtracting one from the prime and halving.",
+      "correspondence": "The inclusive interval, powerset, finite sum and filtered cardinality implement the source count. The universal Lean proposition supplies the same hypotheses and equality.",
+      "definitions": "The count starts with all subsets of the interval from one to the chain length and retains the subsets whose real cosine sum is zero. The parity of the subset size determines the angle shift.",
+      "hypotheses": "The formula quantifies over natural numbers that are both prime and odd. The doubled length is at least six and belongs to the domain of the source sequence.",
+      "reviewer": "site-review-wcMwcYmtk1piR4cEieZogG4o4TCvmPSNqB36pEsz854",
+      "scope": "The target captures the finite subset count directly stated in the conjecture. The physical interpretation supplies motivation. The general length question and the primality criterion have separate scopes.",
+      "source_statement": "The second line of the FORMULA section of OEIS A392387 states the conjecture. The COMMENTS define the counted subsets and the OFFSET section starts the sequence at two."
+    },
+    "dependencies": "Mathlib supplies the finite sets, natural arithmetic, primality, parity, and real cosine used by the target. The pinned Trureturing result is used by the separate proof file.",
+    "domains": "The eligible integer lengths and primes are represented by natural numbers. Cosine arguments and sums are real. The count and right side of the equality are natural numbers.",
+    "nonvacuity": "Three satisfies the two hypotheses, so length six is covered. The empty subset belongs to the powerset and passes the equality test at every eligible length.",
+    "preparer": "site-publication-f9ae3114d41a98af25d7104aaaa9ab3d5c12b508",
+    "reviewer": "site-review-wcMwcYmtk1piR4cEieZogG4o4TCvmPSNqB36pEsz854",
+    "source_sha256": "de9af8eae80f55a77f83a608e884c89170c10bf2c2b78d07d32857be958fbb69",
+    "target_digest": "d913dd02720f72018cd38f343458b1bc43d98301ed03c8b6fed4ee560d80ed63"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thore Posske"
+    ],
+    "locator": "OEIS A392387, FORMULA, the line beginning “Conjecture”. COMMENTS gives the cosine sum definition and OFFSET starts at two.",
+    "path": "README.md",
+    "prior_credit": "Thore Posske stated the formula in OEIS A392387. Trureturing’s cited Lean theorem proves the full conjecture for the finite subset count.",
+    "revision": "f9ae3114d41a98af25d7104aaaa9ab3d5c12b508",
+    "sha256": "de9af8eae80f55a77f83a608e884c89170c10bf2c2b78d07d32857be958fbb69"
+  },
+  "source_digest": "de9af8eae80f55a77f83a608e884c89170c10bf2c2b78d07d32857be958fbb69",
+  "sources": {
+    "README.md": {
+      "sha256": "de9af8eae80f55a77f83a608e884c89170c10bf2c2b78d07d32857be958fbb69"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nopen Classical in\n/-- Counts the subsets in the cosine-sum definition of OEIS A392387. -/\nnoncomputable def posskeA392387Count (n : ℕ) : ℕ :=\n  ((Finset.Icc 1 n).powerset.filter fun K : Finset ℕ =>\n    ∑ j ∈ K, Real.cos ((2 * (j : ℝ) + (1 + (-1 : ℝ) ^ K.card) / 2) * Real.pi / n) = 0).card\n\n/-- Posske's formula for twice an odd prime. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → Odd p → posskeA392387Count (2 * p) = 2 * (6 ^ ((p - 1) / 2) + 1)\n",
+    "state": "preparing",
+    "target_digest": "d913dd02720f72018cd38f343458b1bc43d98301ed03c8b6fed4ee560d80ed63"
+  },
+  "target_id": "proposition"
+}
