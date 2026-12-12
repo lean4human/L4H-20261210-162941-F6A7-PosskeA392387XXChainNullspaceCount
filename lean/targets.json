@@ -24,6 +24,30 @@
           "value": "在周期自旋二分之一 XX 链的 Jordan–Wigner 描述中，每个子集对应一种动量占据方式。格点数为奇素数的两倍时，猜想中的公式仅凭该奇素数即可给出零能态数目。"
         }
       },
+      "review": {
+        "boundary_cases": "Both interval endpoints are included. The empty subset has even size and zero sum. The first eligible prime is three, and subtracting one from any eligible prime gives an even natural number.",
+        "correspondence": {
+          "conclusion": "The count at twice the prime equals two times the sum of one and the power of six whose exponent is obtained by subtracting one from the prime and halving.",
+          "correspondence": "The inclusive interval, powerset, finite sum and filtered cardinality implement the source count. The universal Lean proposition supplies the same hypotheses and equality.",
+          "definitions": "The count starts with all subsets of the interval from one to the chain length and retains the subsets whose real cosine sum is zero. The parity of the subset size determines the angle shift.",
+          "hypotheses": "The formula quantifies over natural numbers that are both prime and odd. The doubled length is at least six and belongs to the domain of the source sequence.",
+          "reviewer": "site-review-wcMwcYmtk1piR4cEieZogG4o4TCvmPSNqB36pEsz854",
+          "scope": "The target captures the finite subset count directly stated in the conjecture. The physical interpretation supplies motivation. The general length question and the primality criterion have separate scopes.",
+          "source_statement": "The second line of the FORMULA section of OEIS A392387 states the conjecture. The COMMENTS define the counted subsets and the OFFSET section starts the sequence at two."
+        },
+        "dependencies": "Mathlib supplies the finite sets, natural arithmetic, primality, parity, and real cosine used by the target. The pinned Trureturing result is used by the separate proof file.",
+        "domains": "The eligible integer lengths and primes are represented by natural numbers. Cosine arguments and sums are real. The count and right side of the equality are natural numbers.",
+        "evidence": {
+          "audit_sha256": "3722476809f74c1834a00e550b4af27dbae8f1c50f0a7e26df301f5566610176",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0a3c264b356be26a4385f15165784f89da8cc780b3729b7d305763d1a20cee73"
+        },
+        "nonvacuity": "Three satisfies the two hypotheses, so length six is covered. The empty subset belongs to the powerset and passes the equality test at every eligible length.",
+        "preparer": "site-publication-f9ae3114d41a98af25d7104aaaa9ab3d5c12b508",
+        "reviewer": "site-review-wcMwcYmtk1piR4cEieZogG4o4TCvmPSNqB36pEsz854",
+        "source_sha256": "de9af8eae80f55a77f83a608e884c89170c10bf2c2b78d07d32857be958fbb69",
+        "target_digest": "d913dd02720f72018cd38f343458b1bc43d98301ed03c8b6fed4ee560d80ed63"
+      },
       "source": {
         "authors": [
           "Thore Posske"
@@ -34,7 +58,7 @@
         "revision": "f9ae3114d41a98af25d7104aaaa9ab3d5c12b508",
         "sha256": "de9af8eae80f55a77f83a608e884c89170c10bf2c2b78d07d32857be958fbb69"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d913dd02720f72018cd38f343458b1bc43d98301ed03c8b6fed4ee560d80ed63"
     }
   }
