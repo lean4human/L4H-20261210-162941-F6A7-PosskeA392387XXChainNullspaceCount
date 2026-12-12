@@ -16,23 +16,23 @@
         "en": {
           "statement": "For each integer $n>1$, let $a(n)$ be the number of subsets $K\\subseteq\\{1,\\ldots,n\\}$ satisfying\n\n$$\\sum_{j\\in K}\\cos\\!\\left(\\frac{\\pi}{n}\\left(2j+\\frac{1+(-1)^{|K|}}{2}\\right)\\right)=0.$$\n\nProve that for every odd prime $p$,\n\n$$a(2p)=2\\left(6^{(p-1)/2}+1\\right).$$",
           "title": "Posske’s conjecture on the nullspace count of periodic XX chains of length twice an odd prime",
-          "value": "In the Jordan–Wigner description of the periodic spin-$\\frac{1}{2}$ XX chain, the subsets are choices of occupied momenta. The formula evaluates the source’s zero-energy count for this family of chain lengths from $p$ alone."
+          "value": "In the Jordan–Wigner description of the periodic spin one-half XX chain, each subset is a choice of occupied momenta. When the chain length is twice an odd prime, that prime alone determines the zero-energy count through the conjectured formula."
         },
         "zh": {
           "statement": "对每个整数 $n>1$，令 $a(n)$ 为满足下式的子集 $K\\subseteq\\{1,\\ldots,n\\}$ 的个数。\n\n$$\\sum_{j\\in K}\\cos\\!\\left(\\frac{\\pi}{n}\\left(2j+\\frac{1+(-1)^{|K|}}{2}\\right)\\right)=0.$$\n\n证明对每个奇素数 $p$ 都有\n\n$$a(2p)=2\\left(6^{(p-1)/2}+1\\right).$$",
           "title": "Posske 关于格点数为奇素数两倍的周期 XX 链零能简并度的猜想",
-          "value": "在周期自旋-$\\frac{1}{2}$ XX 链的 Jordan–Wigner 描述中，每个子集对应一种动量占据方式。该公式仅用 $p$ 即可算出这一族链长的零能态数目。"
+          "value": "在周期自旋二分之一 XX 链的 Jordan–Wigner 描述中，每个子集对应一种动量占据方式。格点数为奇素数的两倍时，猜想中的公式仅凭该奇素数即可给出零能态数目。"
         }
       },
       "source": {
         "authors": [
           "Thore Posske"
         ],
-        "locator": "OEIS A392387, FORMULA, the line beginning “Conjecture”. COMMENTS gives the cosine-sum definition and OFFSET starts at n = 2.",
+        "locator": "OEIS A392387, FORMULA, the line beginning “Conjecture”. COMMENTS gives the cosine sum definition and OFFSET starts at two.",
         "path": "README.md",
         "prior_credit": "Thore Posske stated the formula in OEIS A392387. Trureturing’s cited Lean theorem proves the full conjecture for the finite subset count.",
-        "revision": "eb2e005c26f03b765b6ffc03dbcfc3548108d1c2",
-        "sha256": "ef1dca67666883483dc681e6049349f812f15fb5d8642d405733c7bdd2c3f8d3"
+        "revision": "f9ae3114d41a98af25d7104aaaa9ab3d5c12b508",
+        "sha256": "de9af8eae80f55a77f83a608e884c89170c10bf2c2b78d07d32857be958fbb69"
       },
       "state": "preparing",
       "target_digest": "d913dd02720f72018cd38f343458b1bc43d98301ed03c8b6fed4ee560d80ed63"
